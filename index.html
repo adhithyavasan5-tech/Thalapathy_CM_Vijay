@@ -1161,7 +1161,7 @@
 
     <!-- Loader -->
     <div class="loader" id="loader" role="status" aria-label="Loading THALAPATHI VIJAY — The Journey">
-        <video class="loader-video" playsinline webkit-playsinline preload="auto" aria-hidden="true">
+        <video class="loader-video" autoplay muted playsinline webkit-playsinline preload="metadata" aria-hidden="true">
             <source src="assets/loading.mp4" type="video/mp4">
         </video>
         <div class="loader-title">THALAPATHI VIJAY</div>
@@ -1345,7 +1345,7 @@
             const chapterMusic = CHAPTERS.reduce((tracks, chapter, index) => {
                 if (chapter.audio) {
                     const track = new Audio(chapter.audio);
-                    track.preload = 'auto';
+                    track.preload = 'none';
                     tracks.set(index, track);
                 }
                 return tracks;
@@ -1353,7 +1353,7 @@
             const chapterEndingMusic = CHAPTERS.reduce((tracks, chapter, index) => {
                 if (chapter.endingAudio) {
                     const track = new Audio(chapter.endingAudio);
-                    track.preload = 'auto';
+                    track.preload = 'none';
                     tracks.set(index, track);
                 }
                 return tracks;
@@ -1399,7 +1399,6 @@
             const copyBlocks = [];
             const navBtns = [];
             const segBtns = [];
-            const decodeImages = [];
             let finaleVideo = null;
 
             const stripPct = 100 / K;
@@ -1414,11 +1413,10 @@
 
                 const bgImg = document.createElement('img');
                 bgImg.className = 'bg';
-                bgImg.src = ch.img;
+                bgImg.dataset.src = ch.img;
                 bgImg.alt = '';
                 bgImg.decoding = 'async';
                 layer.appendChild(bgImg);
-                decodeImages.push(bgImg);
 
                 const box = document.createElement('div');
                 box.className = 'box';
@@ -1437,7 +1435,7 @@
                         in2.style.left = (-k * 100) + '%';
 
                         const img = document.createElement('img');
-                        img.src = ch.img;
+                        img.dataset.src = ch.img;
                         img.alt = k === 0 ? ch.name : '';
                         img.decoding = 'async';
 
@@ -1445,7 +1443,6 @@
                         sl.appendChild(in2);
                         box.appendChild(sl);
                         strips.push({ sl, in2, img });
-                        decodeImages.push(img);
                     }
                 } else {
                     const vid = document.createElement('video');
@@ -1454,7 +1451,7 @@
                     vid.playsInline = true;
                     vid.setAttribute('muted', '');
                     vid.setAttribute('playsinline', '');
-                    vid.preload = 'auto';
+                    vid.preload = 'none';
                     vid.poster = ch.img;
                     vid.src = ch.video;
                     box.appendChild(vid);
@@ -1511,21 +1508,6 @@
                 hudSegsEl.appendChild(segBtn);
                 segBtns.push(segBtn);
             });
-
-            /* Prime finale video metadata and initial frame cleanly */
-            if (finaleVideo) {
-                try {
-                    finaleVideo.load();
-                    finaleVideo.addEventListener('loadeddata', () => {
-                        try {
-                            finaleVideo.pause();
-                            if (finaleVideo.currentTime === 0) {
-                                finaleVideo.currentTime = 0.001;
-                            }
-                        } catch (_) { }
-                    }, { once: true });
-                } catch (_) { }
-            }
 
             /* Layout & Scroll Engine Metrics */
             let vh = window.innerHeight;
@@ -1600,6 +1582,24 @@
                 }
             }, { passive: true });
 
+            /* Load a chapter's images only when the visitor reaches that chapter. */
+            function loadChapterImages(index) {
+                const layer = layers[index];
+                if (!layer) return;
+
+                if (!layer.bg.getAttribute('src')) {
+                    layer.bg.src = layer.bg.dataset.src;
+                    layer.bg.fetchPriority = index === 0 ? 'high' : 'low';
+                }
+
+                layer.strips.forEach((strip) => {
+                    if (!strip.img.getAttribute('src')) {
+                        strip.img.src = strip.img.dataset.src;
+                        strip.img.fetchPriority = index === 0 ? 'high' : 'low';
+                    }
+                });
+            }
+
             /* Active Chapter Choreography */
             let activeIdx = -1;
             let loaderDismissed = false;
@@ -1610,6 +1610,11 @@
                 activeIdx = nextIdx;
 
                 const ch = CHAPTERS[nextIdx];
+                loadChapterImages(nextIdx);
+                if (nextIdx === finaleIdx && finaleVideo && finaleVideo.dataset.requested !== 'true') {
+                    finaleVideo.dataset.requested = 'true';
+                    finaleVideo.load();
+                }
 
                 chapterMusic.forEach((track, chapterIdx) => {
                     if (chapterIdx === nextIdx) {
@@ -1862,17 +1867,6 @@
                 }, 1100);
             }
 
-            const decodeTasks = decodeImages.map((img) => {
-                if (typeof img.decode === 'function') {
-                    return img.decode().catch(() => { });
-                }
-                if (img.complete) return Promise.resolve();
-                return new Promise((res) => {
-                    img.addEventListener('load', res, { once: true });
-                    img.addEventListener('error', res, { once: true });
-                });
-            });
-
             const loaderVideoFinished = new Promise((resolve) => {
                 if (loaderVideo.ended || loaderVideo.error) {
                     resolve();
@@ -1882,13 +1876,14 @@
                 loaderVideo.addEventListener('error', resolve, { once: true });
             });
 
-            Promise.all([...decodeTasks, loaderVideoFinished]).then(() => {
+            loaderVideoFinished.then(() => {
                 setTimeout(() => {
                     dismissLoader();
                 }, 600);
             });
         })();
     </script>
+
 
 </body>
 
