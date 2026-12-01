@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THALAPATHI VIJAY — The Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        @property --ac {
+            syntax: '<color>';
+            inherits: true; 
+            initial-value: #e8b85b;
+        }
+
+        :root {
+            --ac: #e8b85b;
+            --mx: 70%;
+            --my: 50%;
+            --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+            --ui: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            transition: --ac 0.75s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            background: #050506;
+            color: #f5f1e9;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            margin: 0;
+            background: #050506;
+            color: #f5f1e9;
+            font-family: var(--sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.loading {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Scroll spacer */
+        .spacer {
+            position: relative;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* Fixed cinematic stage */
+        .stage {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: #050506;
+            z-index: 1;
+        }
+
+        .L {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .L .bg {
+            position: absolute;
+            inset: -6%;
+            width: 112%;
+            height: 112%;
+            object-fit: cover;
+            filter: blur(40px) brightness(.28) saturate(.9);
+            pointer-events: none;
+            will-change: opacity;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* 16:9 chapter frame sized to fit the viewport */
+        .box {
+            position: absolute;
+            width: min(100vw, 177.7778vh);
+            height: min(100vh, 56.25vw);
+            top: calc(50% - min(50vh, 28.125vw));
+            left: calc(50% - min(50vw, 88.8889vh));
+            overflow: hidden;
+            will-change: transform, filter;
+        }
+
+        .box::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 90px 30px rgba(5, 5, 6, .8);
+            opacity: var(--vig, 1);
+            z-index: 3;
+        }
+
+        .sl {
+            position: absolute;
+            top: 0;
+            width: 16.6667%;
+            height: 100%;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .in2 {
+            position: absolute;
+            top: 0;
+            width: 600%;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .in2 img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            will-change: transform;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Finale chapter 6 cinema box */
+        .L-finale .box {
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            will-change: transform, clip-path;
+        }
+
+        .L-finale .box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .L-finale .box::after {
+            box-shadow: inset 0 0 160px 40px rgba(5, 5, 6, .55);
+            opacity: 1;
+        }
+
+        /* Shade gradients (#050506 -> transparent) */
+        .shade {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, #050506 0%, rgba(5, 5, 6, .88) 26%, rgba(5, 5, 6, .38) 54%, rgba(5, 5, 6, 0) 78%),
+                linear-gradient(0deg, #050506 0%, rgba(5, 5, 6, .74) 17%, rgba(5, 5, 6, 0) 45%),
+                linear-gradient(180deg, rgba(5, 5, 6, .58) 0%, rgba(5, 5, 6, 0) 15%);
+        }
+
+        /* Giant outlined background word (below text, above photo) */
+        .bg-word {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            z-index: 12;
+            font: 700 30vw/1 var(--display);
+            letter-spacing: -.035em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .1);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            will-change: transform;
+        }
+
+        /* Soft-light cursor glow */
+        .cursor-glow {
+            position: fixed;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+            mix-blend-mode: soft-light;
+            opacity: .55;
+            background: radial-gradient(520px circle at var(--mx) var(--my),
+                    color-mix(in srgb, var(--ac) 55%, #fff),
+                    transparent 60%);
+        }
+
+        /* Editorial Copy Block (bottom-left) */
+        .copy {
+            position: fixed;
+            left: clamp(24px, 7vw, 120px);
+            bottom: clamp(110px, 17vh, 190px);
+            width: min(62vw, 860px);
+            z-index: 20;
+            display: none;
+            pointer-events: none;
+        }
+
+        .copy.show {
+            display: block;
+        }
+
+        .copy.prep,
+        .copy.prep *,
+        .copy.prep *::before {
+            transition: none !important;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--ui);
+            font-size: 10px;
+            font-weight: 400;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--ac);
+            margin: 0 0 16px 0;
+        }
+
+        .eyebrow::before {
+            content: "";
+            display: block;
+            height: 1px;
+            width: 0;
+            background: var(--ac);
+            flex-shrink: 0;
+            transition: width 1s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .eyebrow-mask {
+            overflow: hidden;
+            display: inline-block;
+            line-height: 1.3;
+        }
+
+        .eyebrow-in {
+            display: inline-block;
+            transform: translateY(115%);
+            transition: transform 1s cubic-bezier(.16, 1, .3, 1);
+            will-change: transform;
+        }
+
+        .copy.on .eyebrow::before {
+            width: 30px;
+        }
+
+        .copy.on .eyebrow-in {
+            transform: translateY(0);
+        }
+
+        .copy.past .eyebrow::before {
+            width: 0;
+            transition: width .55s cubic-bezier(.16, 1, .3, 1) 0ms;
+        }
+
+        .copy.past .eyebrow-in {
+            transform: translateY(-115%);
+            transition: transform .55s cubic-bezier(.16, 1, .3, 1) 0ms;
+        }
+
+        .copy h1 {
+            margin: 0 0 20px 0;
+            font-family: var(--display);
+            font-size: clamp(38px, 6.4vw, 100px);
+            font-weight: 700;
+            line-height: .88;
+            letter-spacing: -.035em;
+            text-transform: uppercase;
+        }
+
+        .line-mask {
+            display: block;
+            overflow: hidden;
+            padding: .04em .08em .09em 0;
+            margin: -.04em 0 -.09em 0;
+        }
+
+        .line-in {
+            display: block;
+            transform: translateY(112%);
+            will-change: transform;
+            transition: transform 1.1s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .line-mask:nth-child(1) .line-in {
+            color: #ffffff;
+            transition-delay: 120ms;
+        }
+
+        .line-mask:nth-child(2) .line-in {
+            color: var(--ac);
+            transition-delay: 230ms;
+        }
+
+        .copy.on .line-in {
+            transform: translateY(0);
+        }
+
+        .copy.past .line-in {
+            transform: translateY(-112%);
+            transition: transform .75s cubic-bezier(.16, 1, .3, 1) 0ms !important;
+        }
+
+        .sub {
+            margin: 0;
+            font-family: var(--ui);
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: rgba(245, 241, 233, .74);
+            max-width: 420px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition:
+                opacity 1s cubic-bezier(.16, 1, .3, 1) .55s,
+                transform 1s cubic-bezier(.16, 1, .3, 1) .55s;
+            will-change: opacity, transform;
+        }
+
+        .sub-more {
+            margin: 9px 0 0;
+            max-width: 420px;
+            font-family: var(--ui);
+            font-size: 10px;
+            line-height: 1.65;
+            color: rgba(245, 241, 233, .62);
+            opacity: 0;
+            transform: translateY(12px);
+            transition:
+                opacity 1s cubic-bezier(.16, 1, .3, 1) .68s,
+                transform 1s cubic-bezier(.16, 1, .3, 1) .68s;
+            will-change: opacity, transform;
+        }
+
+        .copy.on .sub-more {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .copy.on .sub {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .copy.past .sub {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition:
+                opacity .4s cubic-bezier(.16, 1, .3, 1) 0ms,
+                transform .4s cubic-bezier(.16, 1, .3, 1) 0ms;
+        }
+
+        .copy.past .sub-more {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity .35s ease, transform .35s ease;
+        }
+
+        /* Glass Info Card */
+        .card {
+            position: fixed;
+            right: 3vw;
+            top: 24vh;
+            width: min(230px, 20vw);
+            z-index: 20;
+            padding: clamp(14px, 1.4vw, 20px);
+            border: 1px solid rgba(255, 255, 255, .17);
+            background: rgba(10, 10, 14, .42);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition:
+                opacity .45s cubic-bezier(.16, 1, .3, 1),
+                transform .45s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .card.vis {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-title {
+            font-family: var(--ui);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--ac);
+            margin: 0 0 10px 0;
+        }
+
+        .card-text {
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.55;
+            color: rgba(245, 241, 233, .88);
+            margin: 0;
+        }
+
+        /* HUD: Top bar */
+        .hud-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: clamp(18px, 3.2vh, 34px) clamp(24px, 4vw, 64px);
+            pointer-events: none;
+        }
+
+        .brand {
+            pointer-events: auto;
+            background: none;
+            border: 0;
+            padding: 4px 0;
+            cursor: pointer;
+            font-family: var(--ui);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .32em;
+            color: #f5f1e9;
+            text-transform: uppercase;
+        }
+
+        .brand .dot {
+            color: var(--ac);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            pointer-events: auto;
+            border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(5, 5, 6, .58);
+            color: #f5f1e9;
+            padding: 10px 12px;
+            font: 9px var(--ui);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .hud-nav {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2vw, 30px);
+        }
+
+        .hud-nav button {
+            background: none;
+            border: 0;
+            padding: 6px 2px;
+            cursor: pointer;
+            font-family: var(--ui);
+            font-size: 9.5px;
+            font-weight: 400;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: rgba(245, 241, 233, .46);
+            transition: color .35s ease;
+        }
+
+        .hud-nav button:hover {
+            color: rgba(245, 241, 233, .88);
+        }
+
+        .hud-nav button.active {
+            color: var(--ac);
+            font-weight: 700;
+        }
+
+        /* HUD: Vertical progress rail at right (30vh) */
+        .hud-rail {
+            position: fixed;
+            right: clamp(12px, 1.25vw, 24px);
+            top: 50%;
+            transform: translateY(-50%);
+            height: 30vh;
+            width: 2px;
+            background: rgba(255, 255, 255, .12);
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .hud-rail-fill {
+            width: 100%;
+            height: 100%;
+            background: var(--ac);
+            box-shadow: 0 0 12px var(--ac), 0 0 4px var(--ac);
+            transform-origin: top center;
+            transform: scaleY(0);
+            will-change: transform;
+        }
+
+        /* HUD: Bottom timeline */
+        .hud-bottom {
+            position: fixed;
+            left: clamp(24px, 7vw, 120px);
+            right: clamp(24px, 4vw, 64px);
+            bottom: clamp(22px, 3.6vh, 38px);
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 2.6vw, 36px);
+            pointer-events: none;
+        }
+
+        .hud-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            font-family: var(--ui);
+            font-size: 10px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+        }
+
+        .hud-counter {
+            color: #f5f1e9;
+            font-weight: 700;
+        }
+
+        .hud-name {
+            color: rgba(245, 241, 233, .48);
+            font-size: 9px;
+            letter-spacing: .24em;
+        }
+
+        .hud-segs {
+            pointer-events: auto;
+            flex: 0 1 min(42vw, 520px);
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: clamp(4px, .7vw, 10px);
+            align-items: center;
+        }
+
+        .seg {
+            background: none;
+            border: 0;
+            padding: 8px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .seg-bar {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, .2);
+            transition:
+                height .35s cubic-bezier(.16, 1, .3, 1),
+                background-color .35s ease,
+                box-shadow .35s ease;
+        }
+
+        .seg:hover .seg-bar {
+            background: rgba(255, 255, 255, .48);
+        }
+
+        .seg.active .seg-bar {
+            height: 4px;
+            background: var(--ac);
+            box-shadow: 0 0 14px var(--ac), 0 0 4px var(--ac);
+        }
+
+        /* Inline SVG Film Grain Overlay */
+        .grain {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 30;
+            opacity: .08;
+            pointer-events: none;
+        }
+
+        /* Loader Overlay */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #050506;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            transition: opacity 1s cubic-bezier(.16, 1, .3, 1), visibility 1s;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .loader-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .loader::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba(5, 5, 6, .24), rgba(5, 5, 6, .72));
+        }
+
+        .loader-sound {
+            position: absolute;
+            bottom: clamp(28px, 5vh, 56px);
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            background: rgba(5, 5, 6, .45);
+            color: #f5f1e9;
+            font: 10px var(--ui);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .loader-skip {
+            position: absolute;
+            top: clamp(24px, 4vh, 44px);
+            right: clamp(20px, 4vw, 56px);
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, .4);
+            background: rgba(5, 5, 6, .45);
+            color: #f5f1e9;
+            font: 10px var(--ui);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .loader-sound:hover,
+        .loader-skip:hover {
+            background: rgba(5, 5, 6, .75);
+            border-color: var(--ac);
+        }
+
+        .loader-sound[hidden] {
+            display: none;
+        }
+
+        .loader.out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-title {
+            font-family: var(--sans);
+            font-size: clamp(20px, 3.2vw, 42px);
+            font-weight: 700;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            background: linear-gradient(110deg,
+                    #6e501b 0%,
+                    #c9a65e 22%,
+                    #fff2c6 46%,
+                    #e8b85b 54%,
+                    #7a5a20 78%,
+                    #c9a65e 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .loader-track {
+            width: min(220px, 56vw);
+            height: 1px;
+            background: rgba(255, 255, 255, .12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #8c6928, #e8b85b, #fff2c6);
+            transform-origin: left center;
+            animation: loadProgress 2s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        @keyframes loadProgress {
+            0% {
+                transform: scaleX(0);
+            }
+
+            100% {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Mobile (<= 760px) */
+        @media (min-width: 761px) and (max-width: 1024px) {
+            .loader-video {
+                object-position: center center;
+            }
+
+            .loader-title {
+                max-width: 86vw;
+                font-size: clamp(22px, 4.2vw, 38px);
+                letter-spacing: .18em;
+            }
+
+            .hud-top {
+                padding: 22px 30px;
+            }
+
+            .hud-nav {
+                gap: clamp(10px, 1.5vw, 16px);
+            }
+
+            .hud-nav button {
+                font-size: 8px;
+                letter-spacing: .14em;
+            }
+
+            .copy {
+                left: 6vw;
+                bottom: clamp(116px, 14vh, 160px);
+                width: 54vw;
+            }
+
+            .copy h1 {
+                font-size: clamp(44px, 6vw, 70px);
+                margin-bottom: 14px;
+            }
+
+            .sub {
+                max-width: 48vw;
+                font-size: 10px;
+                line-height: 1.65;
+            }
+
+            .sub-more {
+                max-width: 48vw;
+                font-size: 9px;
+                line-height: 1.5;
+            }
+
+            .card {
+                right: 5vw;
+                top: 23vh;
+                width: clamp(190px, 24vw, 245px);
+            }
+
+            .card-text {
+                font-size: 12px;
+            }
+
+            .hud-bottom {
+                left: 6vw;
+                right: 5vw;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .loader-video {
+                object-position: center center;
+            }
+
+            .loader-title {
+                max-width: 88vw;
+                font-size: clamp(18px, 6vw, 32px);
+                letter-spacing: .15em;
+            }
+
+            .loader-track {
+                width: min(190px, 58vw);
+            }
+
+            .loader-sound {
+                bottom: max(24px, env(safe-area-inset-bottom));
+            }
+
+            .hud-top {
+                padding: 18px 20px;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 40px;
+            }
+
+            .hud-nav {
+                display: none !important;
+                position: absolute;
+                top: calc(100% - 5px);
+                right: 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                min-width: min(240px, calc(100vw - 32px));
+                padding: 8px 14px;
+                border: 1px solid rgba(255, 255, 255, .2);
+                background: rgba(8, 8, 10, .94);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                pointer-events: auto;
+            }
+
+            .hud-nav.open {
+                display: flex !important;
+            }
+
+            .hud-nav button {
+                padding: 12px 4px;
+                border-bottom: 1px solid rgba(255, 255, 255, .08);
+                text-align: left;
+                font-size: 10px;
+                letter-spacing: .18em;
+            }
+
+            .hud-nav button:last-child {
+                border-bottom: 0;
+            }
+
+            .box {
+                width: min(100vw, 177.7778vh);
+                height: min(100vh, 56.25vw);
+                top: calc(50% - min(50vh, 28.125vw));
+                left: calc(50% - min(50vw, 88.8889vh));
+            }
+
+            .box::after {
+                box-shadow: none;
+                display: none;
+            }
+
+            .L-finale .box::after {
+                display: none;
+            }
+
+            .copy {
+                left: 20px;
+                right: 20px;
+                bottom: clamp(108px, 16vh, 140px);
+                width: auto;
+            }
+
+            .copy h1 {
+                font-size: clamp(32px, 9vw, 64px);
+                margin-bottom: 12px;
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                letter-spacing: .18em;
+                margin-bottom: 10px;
+            }
+
+            .sub {
+                max-width: 100%;
+                font-size: clamp(10px, 3vw, 12px);
+                line-height: 1.6;
+                text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
+            }
+
+            .sub-more {
+                max-width: 100%;
+                margin-top: 6px;
+                font-size: 9px;
+                line-height: 1.45;
+                text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
+            }
+
+            .hud-bottom {
+                left: 20px;
+                right: 20px;
+                bottom: max(14px, env(safe-area-inset-bottom));
+                gap: 12px;
+            }
+
+            .hud-meta {
+                font-size: 9px;
+                letter-spacing: .16em;
+            }
+
+            .hud-segs {
+                gap: 6px;
+            }
+
+            .card,
+            .hud-name {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .copy {
+                left: 16px;
+                right: 16px;
+                bottom: 112px;
+            }
+
+            .copy h1 {
+                font-size: 9.2vw;
+            }
+
+            .sub {
+                font-size: 10px;
+                line-height: 1.5;
+            }
+
+            .sub-more {
+                font-size: 8px;
+                line-height: 1.35;
+            }
+
+            .hud-bottom {
+                left: 16px;
+                right: 16px;
+            }
+
+            .hud-rail {
+                display: none;
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) and (max-width: 760px) {
+            .copy {
+                bottom: 68px;
+                width: min(64vw, 520px);
+            }
+
+            .copy h1 {
+                font-size: 7vw;
+                margin-bottom: 6px;
+            }
+
+            .eyebrow {
+                margin-bottom: 6px;
+            }
+
+            .sub {
+                max-width: 68vw;
+                font-size: 9px;
+                line-height: 1.4;
+            }
+
+            .hud-bottom {
+                bottom: max(8px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            :root {
+                transition-duration: 0.01ms !important;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                transition-delay: 0ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+
+    <!-- Scroll Spacer -->
+    <div class="spacer" id="spacer" aria-hidden="true"></div>
+
+    <!-- Fixed Stage -->
+    <main class="stage" id="stage"></main>
+
+    <!-- Gradients -->
+    <div class="shade" aria-hidden="true"></div>
+
+    <!-- Giant Outlined Word -->
+    <div class="bg-word" id="bgWord" aria-hidden="true"></div>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- Editorial Copy Container -->
+    <div id="copyRoot"></div>
+
+    <!-- Glass Info Card -->
+    <aside class="card" id="infoCard" aria-live="polite">
+        <p class="card-title" id="cardTitle"></p>
+        <p class="card-text" id="cardText"></p>
+    </aside>
+
+    <!-- HUD -->
+    <header class="hud-top">
+        <button type="button" class="brand" id="brandBtn" aria-label="Back to the opening page">
+            TV<span class="dot">·</span>XV
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="hudNav">Chapters</button>
+        <nav class="hud-nav" id="hudNav" aria-label="Chapters"></nav>
+    </header>
+
+    <div class="hud-rail" aria-hidden="true">
+        <div class="hud-rail-fill" id="railFill"></div>
+    </div>
+
+    <footer class="hud-bottom">
+        <div class="hud-meta">
+            <span class="hud-counter" id="hudCounter">01 / 07</span>
+            <span class="hud-name" id="hudName">CM VIJAY</span>
+        </div>
+        <div class="hud-segs" id="hudSegs" role="navigation" aria-label="Chapter timeline"></div>
+    </footer>
+
+    <!-- Inline SVG Film Grain -->
+    <svg class="grain" aria-hidden="true">
+        <filter id="filmGrain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#filmGrain)" />
+    </svg>
+
+    <!-- Loader -->
+    <div class="loader" id="loader" role="status" aria-label="Loading THALAPATHI VIJAY — The Journey">
+        <video class="loader-video" playsinline webkit-playsinline preload="auto" aria-hidden="true">
+            <source src="assets/loading.mp4" type="video/mp4">
+        </video>
+        <div class="loader-title">THALAPATHI VIJAY</div>
+        <div class="loader-track">
+            <div class="loader-bar"></div>
+        </div>
+        <button class="loader-skip" id="loaderSkip" type="button">Skip Intro</button>
+        <button class="loader-sound" id="loaderSound" type="button">Sound On · Play Intro</button>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* Core Shutter Parameters */
+            const K = 6;
+            const STAGGER = 0.075;
+            const STRIP_DUR = 0.55;
+
+            /* Opening page plus six chapters */
+            const CHAPTERS = [
+                {
+                    name: 'CM VIJAY',
+                    more: 'From Tamil cinema icon to Chief Minister of Tamil Nadu, C. Joseph Vijay began a new chapter in public life in 2026.',
+                    eyebrow: '00 / A NEW CHAPTER',
+                    line1: 'THALAPATHY',
+                    line2: 'CM VIJAY.',
+                    sub: 'Actor, founder of Tamilaga Vettri Kazhagam, and Chief Minister of Tamil Nadu. This is the journey from the silver screen to public service.',
+                    cardTitle: 'CHIEF MINISTER OF TAMIL NADU',
+                    cardText: 'C. Joseph Vijay was sworn in as Chief Minister on 10 May 2026. His party, TVK, won 108 seats in its first Assembly election.',
+                    accent: '#e8b85b',
+                    bgWord: 'THALAPATHY',
+                    img: 'assets/page0.jpeg'
+                },
+                {
+                    name: 'THE CHILD',
+                    more: 'After Poove Unakkaga, popular titles such as Ghilli (2004), Pokkiri (2007) and Thuppakki (2012) marked new milestones in his career.',
+                    eyebrow: '01 / FROM CHILD ARTIST TO LEAD',
+                    line1: 'BEFORE THE',
+                    line2: 'SPOTLIGHT.',
+                    sub: 'Vijay began as a child artist, then made his lead debut in Naalaiya Theerpu (1992). Poove Unakkaga (1996) became an early breakthrough and helped establish him as a leading actor.',
+                    cardTitle: 'THE EARLY YEARS',
+                    cardText: 'He appeared as a child artist in Vetri (1984). After several early roles, he made his lead debut in Naalaiya Theerpu (1992).',
+                    accent: '#e8b85b',
+                    bgWord: 'BEGINNING',
+                    img: 'assets/chapter-1-4k.jpg',
+                    audio: 'assets/pagee1.mpeg'
+                },
+                {
+                    name: 'THUPPAKKI',
+                    more: 'Vijay plays Jagadish Dhanapal, an Army captain who uncovers a terrorist sleeper-cell network in Mumbai. His mission to stop coordinated attacks drives this 2012 action thriller.',
+                    eyebrow: '02 / 2012 · THE FILM',
+                    line1: 'ONE MAN.',
+                    line2: 'ONE MISSION.',
+                    sub: 'Directed by A. R. Murugadoss, Thuppakki follows Army intelligence officer Jagadish as he discovers a sleeper-cell plot in Mumbai and works to prevent a series of attacks.',
+                    cardTitle: 'THE CAREER TURNING POINT',
+                    cardText: 'Thuppakki (2012) became a major turning point in Vijay’s career, pairing his screen presence with a fast-paced story of an Army officer taking on a terrorist network.',
+                    accent: '#d6a64e',
+                    bgWord: 'Thuppakki',
+                    img: 'assets/chapter-2-4k.jpg',
+                    audio: 'assets/page1.mpeg'
+                },
+                {
+                    name: 'LEO',
+                    more: 'Leo was Vijay and Lokesh Kanagaraj’s second film together after Master (2021). Trisha Krishnan and Sanjay Dutt also appear in the cast.',
+                    eyebrow: '03 / 2023 · THE FILM',
+                    line1: 'THE ROAR',
+                    line2: 'RETURNS.',
+                    sub: 'Directed by Lokesh Kanagaraj, Leo (2023) cast Vijay in a darker action thriller. The film paired an intense, guarded lead character with large-scale action set pieces.',
+                    cardTitle: 'THE FILM',
+                    cardText: 'Leo (2023) was directed by Lokesh Kanagaraj and became one of Vijay’s most widely discussed recent roles.',
+                    accent: '#d45b43',
+                    bgWord: 'LEO',
+                    img: 'assets/chapter-3-4k.jpg',
+                    audio: 'assets/pagee2.mpeg'
+                },
+                {
+                    name: 'POLITICAL ENTRY',
+                    more: 'TVK said it would skip the 2024 Lok Sabha election and focus on the 2026 Tamil Nadu Assembly election.',
+                    eyebrow: '04 / 02 FEB 2024',
+                    line1: 'A NEW',
+                    line2: 'CHAPTER.',
+                    sub: 'On 2 February 2024, Vijay announced Tamilaga Vettri Kazhagam (TVK) and its plan to contest the 2026 Tamil Nadu Assembly election. The announcement marked his move from screen star to party leader.',
+                    cardTitle: 'THE ANNOUNCEMENT',
+                    cardText: 'TVK was launched in 2024 under Vijay’s leadership. The party set its sights on the 2026 Assembly election as its first state-level electoral contest.',
+                    accent: '#e2c56a',
+                    bgWord: 'TVK',
+                    img: 'assets/chapter-4-4k.jpg',
+                    audio: 'assets/Savu Sathana.mp3'
+                },
+                {
+                    name: 'THE CAMPAIGN',
+                    more: 'The 234-seat Assembly needs 118 seats for a majority. After the result, support letters from allied parties backed Vijay’s claim to form the government.',
+                    eyebrow: '05 / 2026 · ELECTION',
+                    line1: 'A NEW',
+                    line2: 'MANDATE.',
+                    sub: 'In TVK’s first Assembly election, the party won 108 of 234 seats and became the largest party in the House.',
+                    cardTitle: 'THE CAMPAIGN',
+                    cardText: 'The 108-seat result made TVK the largest party, short of the 118 seats needed for a majority. Support from allied parties helped Vijay secure the numbers to form a coalition government.',
+                    accent: '#c9a65e',
+                    bgWord: 'MANDATE',
+                    img: 'assets/chapter-5-4k.jpg',
+                    audio: 'assets/page4.mpeg'
+                },
+                {
+                    name: 'CHIEF MINISTER',
+                    more: 'The Governor appointed Vijay and invited him to form the ministry. Nine ministers were sworn in alongside him at the ceremony.',
+                    eyebrow: '06 / 10 MAY 2026',
+                    line1: 'A MOMENT',
+                    line2: 'IN HISTORY.',
+                    sub: 'C. Joseph Vijay took office as Chief Minister on 10 May 2026. The transition brought the actor and TVK founder into the role of leading Tamil Nadu’s state government.',
+                    cardTitle: 'THE OATH',
+                    cardText: 'Governor Rajendra Vishwanath Arlekar administered the oath at Nehru Indoor Stadium in Chennai. Vijay now leads the state government as its Chief Minister.',
+                    accent: '#e8c77a',
+                    bgWord: 'THE OATH',
+                    img: 'assets/chapter-6-poster-4k.jpg',
+                    video: 'assets/chapter-6-oath-4k-intra.mp4',
+                    audio: 'assets/BGMS.mp3',
+                    endingAudio: 'assets/PAGE 3.mp3'
+                }
+            ];
+
+            const N = CHAPTERS.length;
+            const MAX = N - 1 + 0.9;
+            const finaleIdx = N - 1;
+
+            const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
+
+            const rootEl = document.documentElement;
+            const spacerEl = document.getElementById('spacer');
+            const stageEl = document.getElementById('stage');
+            const bgWordEl = document.getElementById('bgWord');
+            const copyRootEl = document.getElementById('copyRoot');
+            const infoCardEl = document.getElementById('infoCard');
+            const cardTitleEl = document.getElementById('cardTitle');
+            const cardTextEl = document.getElementById('cardText');
+            const hudNavEl = document.getElementById('hudNav');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const hudSegsEl = document.getElementById('hudSegs');
+            const hudCounterEl = document.getElementById('hudCounter');
+            const hudNameEl = document.getElementById('hudName');
+            const railFillEl = document.getElementById('railFill');
+            const brandBtn = document.getElementById('brandBtn');
+            const loaderEl = document.getElementById('loader');
+            const loaderVideo = loaderEl.querySelector('.loader-video');
+            const loaderSoundBtn = document.getElementById('loaderSound');
+            const loaderSkipBtn = document.getElementById('loaderSkip');
+            const chapterMusic = CHAPTERS.reduce((tracks, chapter, index) => {
+                if (chapter.audio) {
+                    const track = new Audio(chapter.audio);
+                    track.preload = 'auto';
+                    tracks.set(index, track);
+                }
+                return tracks;
+            }, new Map());
+            const chapterEndingMusic = CHAPTERS.reduce((tracks, chapter, index) => {
+                if (chapter.endingAudio) {
+                    const track = new Audio(chapter.endingAudio);
+                    track.preload = 'auto';
+                    tracks.set(index, track);
+                }
+                return tracks;
+            }, new Map());
+            let finaleEndingAudioActive = false;
+
+            loaderSoundBtn.addEventListener('click', () => {
+                /* Prime mobile playback permission from the same user gesture. */
+                const allChapterTracks = [...chapterMusic.values(), ...chapterEndingMusic.values()];
+                allChapterTracks.forEach((track) => {
+                    track.muted = true;
+                    track.play().then(() => {
+                        track.pause();
+                        track.currentTime = 0;
+                        track.muted = false;
+                    }).catch(() => { });
+                });
+
+                loaderVideo.muted = false;
+                loaderVideo.volume = 1;
+                loaderVideo.play().then(() => {
+                    loaderSoundBtn.hidden = true;
+                }).catch(() => { });
+            });
+
+            loaderSkipBtn.addEventListener('click', () => {
+                loaderVideo.pause();
+                dismissLoader();
+            });
+
+            /* Reduced motion media query */
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let reducedMotion = motionQuery.matches;
+            const onMotionChange = (e) => { reducedMotion = e.matches; };
+            if (motionQuery.addEventListener) {
+                motionQuery.addEventListener('change', onMotionChange);
+            } else if (motionQuery.addListener) {
+                motionQuery.addListener(onMotionChange);
+            }
+
+            /* Build Stage Layers, Copy Blocks, and HUD */
+            const layers = [];
+            const copyBlocks = [];
+            const navBtns = [];
+            const segBtns = [];
+            const decodeImages = [];
+            let finaleVideo = null;
+
+            const stripPct = 100 / K;
+            const stripWidthStr = stripPct.toFixed(4) + '%';
+            const innerWidthStr = (K * 100) + '%';
+
+            CHAPTERS.forEach((ch, i) => {
+                /* 1. Layer .L */
+                const layer = document.createElement('section');
+                layer.className = i === N - 1 ? 'L L-finale' : 'L';
+                layer.style.zIndex = String(i + 1);
+
+                const bgImg = document.createElement('img');
+                bgImg.className = 'bg';
+                bgImg.src = ch.img;
+                bgImg.alt = '';
+                bgImg.decoding = 'async';
+                layer.appendChild(bgImg);
+                decodeImages.push(bgImg);
+
+                const box = document.createElement('div');
+                box.className = 'box';
+
+                const strips = [];
+                if (i < N - 1) {
+                    for (let k = 0; k < K; k++) {
+                        const sl = document.createElement('div');
+                        sl.className = 'sl';
+                        sl.style.width = stripWidthStr;
+                        sl.style.left = (k * stripPct).toFixed(4) + '%';
+
+                        const in2 = document.createElement('div');
+                        in2.className = 'in2';
+                        in2.style.width = innerWidthStr;
+                        in2.style.left = (-k * 100) + '%';
+
+                        const img = document.createElement('img');
+                        img.src = ch.img;
+                        img.alt = k === 0 ? ch.name : '';
+                        img.decoding = 'async';
+
+                        in2.appendChild(img);
+                        sl.appendChild(in2);
+                        box.appendChild(sl);
+                        strips.push({ sl, in2, img });
+                        decodeImages.push(img);
+                    }
+                } else {
+                    const vid = document.createElement('video');
+                    vid.muted = true;
+                    vid.defaultMuted = true;
+                    vid.playsInline = true;
+                    vid.setAttribute('muted', '');
+                    vid.setAttribute('playsinline', '');
+                    vid.preload = 'auto';
+                    vid.poster = ch.img;
+                    vid.src = ch.video;
+                    box.appendChild(vid);
+                    finaleVideo = vid;
+                }
+
+                layer.appendChild(box);
+                stageEl.appendChild(layer);
+
+                const initVis = i === 0;
+                layer.style.visibility = initVis ? 'visible' : 'hidden';
+                layers.push({ el: layer, bg: bgImg, box, strips, vis: initVis });
+
+                /* 2. Copy Block */
+                const copy = document.createElement('article');
+                copy.className = 'copy';
+                copy.innerHTML =
+                    '<div class="eyebrow"><span class="eyebrow-mask"><span class="eyebrow-in"></span></span></div>' +
+                    '<h1>' +
+                    '<span class="line-mask"><span class="line-in"></span></span>' +
+                    '<span class="line-mask"><span class="line-in"></span></span>' +
+                    '</h1>' +
+                    '<p class="sub"></p>' +
+                    '<p class="sub-more"></p>';
+                copy.querySelector('.eyebrow-in').textContent = ch.eyebrow;
+                const lineSpans = copy.querySelectorAll('.line-in');
+                lineSpans[0].textContent = ch.line1;
+                lineSpans[1].textContent = ch.line2;
+                copy.querySelector('.sub').textContent = ch.sub;
+                copy.querySelector('.sub-more').textContent = ch.more;
+                copyRootEl.appendChild(copy);
+                copyBlocks.push({ el: copy, hideTimer: null, raf1: 0, raf2: 0 });
+
+                /* 3. Top Nav Button */
+                const navBtn = document.createElement('button');
+                navBtn.type = 'button';
+                navBtn.textContent = ch.bgWord;
+                navBtn.addEventListener('click', () => {
+                    go(i);
+                    hudNavEl.classList.remove('open');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+                hudNavEl.appendChild(navBtn);
+                navBtns.push(navBtn);
+
+                /* 4. Bottom Timeline Segment */
+                const segBtn = document.createElement('button');
+                segBtn.type = 'button';
+                segBtn.className = 'seg';
+                segBtn.title = ch.name;
+                segBtn.setAttribute('aria-label', 'Chapter ' + (i + 1) + ': ' + ch.name);
+                segBtn.innerHTML = '<span class="seg-bar"></span>';
+                segBtn.addEventListener('click', () => go(i));
+                hudSegsEl.appendChild(segBtn);
+                segBtns.push(segBtn);
+            });
+
+            /* Prime finale video metadata and initial frame cleanly */
+            if (finaleVideo) {
+                try {
+                    finaleVideo.load();
+                    finaleVideo.addEventListener('loadeddata', () => {
+                        try {
+                            finaleVideo.pause();
+                            if (finaleVideo.currentTime === 0) {
+                                finaleVideo.currentTime = 0.001;
+                            }
+                        } catch (_) { }
+                    }, { once: true });
+                } catch (_) { }
+            }
+
+            /* Layout & Scroll Engine Metrics */
+            let vh = window.innerHeight;
+            let Lh = Math.max(vh * 2.6, 1900);
+
+            function updateLayout(preserveScroll) {
+                const prevLh = Lh;
+                const prevRatio = prevLh > 0 ? window.scrollY / prevLh : 0;
+                vh = window.innerHeight;
+                Lh = Math.max(vh * 2.6, 1900);
+                spacerEl.style.height = (MAX * Lh + vh) + 'px';
+                if (preserveScroll && prevRatio > 0) {
+                    window.scrollTo(0, prevRatio * Lh);
+                }
+            }
+            updateLayout(false);
+
+            window.addEventListener('resize', () => updateLayout(true), { passive: true });
+
+            /* Navigation */
+            let keyNavTarget = null;
+            let keyNavTimer = null;
+
+            function go(i) {
+                const idx = clamp(Math.round(i), 0, N - 1);
+                keyNavTarget = idx;
+                clearTimeout(keyNavTimer);
+                keyNavTimer = setTimeout(() => { keyNavTarget = null; }, 650);
+                window.scrollTo({
+                    top: idx * Lh + 1,
+                    behavior: reducedMotion ? 'auto' : 'smooth'
+                });
+            }
+
+            brandBtn.addEventListener('click', () => go(0));
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = hudNavEl.classList.toggle('open');
+                mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    hudNavEl.classList.remove('open');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            window.addEventListener('wheel', () => { keyNavTarget = null; }, { passive: true });
+            window.addEventListener('touchstart', () => { keyNavTarget = null; }, { passive: true });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.metaKey || e.ctrlKey || e.altKey) return;
+                if (document.body.classList.contains('loading')) return;
+                const base = keyNavTarget !== null ? keyNavTarget : (activeIdx >= 0 ? activeIdx : 0);
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+                    e.preventDefault();
+                    go(base + 1);
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    go(base - 1);
+                }
+            });
+
+            /* Mouse Coordinates (-1..1) */
+            let mx = 0, my = 0;
+            let sx = 0, sy = 0;
+
+            window.addEventListener('pointermove', (e) => {
+                if (window.innerWidth > 0 && window.innerHeight > 0) {
+                    mx = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
+                    my = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
+                }
+            }, { passive: true });
+
+            /* Active Chapter Choreography */
+            let activeIdx = -1;
+            let loaderDismissed = false;
+
+            function activateChapter(nextIdx) {
+                if (nextIdx === activeIdx) return;
+                const prevIdx = activeIdx;
+                activeIdx = nextIdx;
+
+                const ch = CHAPTERS[nextIdx];
+
+                chapterMusic.forEach((track, chapterIdx) => {
+                    if (chapterIdx === nextIdx) {
+                        track.currentTime = 0;
+                        track.play().catch(() => { });
+                    } else {
+                        track.pause();
+                        track.currentTime = 0;
+                    }
+                });
+                chapterEndingMusic.forEach((track) => {
+                    track.pause();
+                    track.currentTime = 0;
+                });
+                finaleEndingAudioActive = false;
+
+                /* Accent on :root */
+                rootEl.style.setProperty('--ac', ch.accent);
+
+                /* Giant Outlined Word */
+                bgWordEl.textContent = (ch.bgWord + '  —  ').repeat(4);
+
+                /* Glass Info Card Text */
+                cardTitleEl.textContent = ch.cardTitle;
+                cardTextEl.textContent = ch.cardText;
+
+                /* HUD Active States */
+                hudCounterEl.textContent = String(nextIdx + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+                hudNameEl.textContent = ch.name;
+                for (let i = 0; i < N; i++) {
+                    navBtns[i].classList.toggle('active', i === nextIdx);
+                    segBtns[i].classList.toggle('active', i === nextIdx);
+                }
+
+                /* Outgoing Copy Block: exit lines to -112% with 0 delay, hide after ~900ms */
+                if (prevIdx >= 0 && prevIdx !== nextIdx) {
+                    const oldBlock = copyBlocks[prevIdx];
+                    cancelAnimationFrame(oldBlock.raf1);
+                    cancelAnimationFrame(oldBlock.raf2);
+                    clearTimeout(oldBlock.hideTimer);
+                    oldBlock.el.classList.remove('on', 'prep');
+                    oldBlock.el.classList.add('past');
+                    oldBlock.hideTimer = setTimeout(() => {
+                        if (activeIdx !== prevIdx) {
+                            oldBlock.el.classList.remove('show', 'past', 'on', 'prep');
+                        }
+                    }, 900);
+                }
+
+                /* Incoming Copy Block: add .show, then .on on double rAF */
+                const nextBlock = copyBlocks[nextIdx];
+                cancelAnimationFrame(nextBlock.raf1);
+                cancelAnimationFrame(nextBlock.raf2);
+                clearTimeout(nextBlock.hideTimer);
+
+                nextBlock.el.classList.remove('on', 'past');
+                nextBlock.el.classList.add('show', 'prep');
+
+                if (loaderDismissed) {
+                    triggerCopyEntrance(nextIdx);
+                }
+            }
+
+            function triggerCopyEntrance(idx) {
+                const block = copyBlocks[idx];
+                cancelAnimationFrame(block.raf1);
+                cancelAnimationFrame(block.raf2);
+                block.raf1 = requestAnimationFrame(() => {
+                    block.el.classList.remove('prep');
+                    block.raf2 = requestAnimationFrame(() => {
+                        if (activeIdx === idx) {
+                            block.el.classList.add('on');
+                        }
+                    });
+                });
+            }
+
+            /* Scroll & Render Loop State */
+            let cur = clamp(window.scrollY / Lh, 0, MAX);
+            let prev = cur;
+            let sm = 0;
+            let cardVisState = false;
+
+            /* Initialize active chapter 0 */
+            activateChapter(clamp(Math.round(cur - 0.02), 0, N - 1));
+
+            function tick() {
+                const target = clamp(window.scrollY / Lh, 0, MAX);
+
+                if (reducedMotion) {
+                    cur = target;
+                } else {
+                    const diff = target - cur;
+                    if (Math.abs(diff) < 1e-4) {
+                        cur = target;
+                    } else {
+                        cur += diff * 0.085;
+                    }
+                }
+
+                const vel = cur - prev;
+                prev = cur;
+                sm += (vel - sm) * 0.1;
+
+                if (reducedMotion) {
+                    sx = 0;
+                    sy = 0;
+                    sm = 0;
+                } else {
+                    sx += (mx - sx) * 0.06;
+                    sy += (my - sy) * 0.06;
+                }
+
+                /* Active Chapter Check */
+                const aIdx = clamp(Math.round(cur - 0.02), 0, N - 1);
+                if (aIdx !== activeIdx) {
+                    activateChapter(aIdx);
+                }
+
+                const finaleStartTrack = chapterMusic.get(finaleIdx);
+                const finaleEndTrack = chapterEndingMusic.get(finaleIdx);
+                const finaleProgress = clamp((cur - finaleIdx) / 0.9, 0, 1);
+                const playFinaleEnding = aIdx === finaleIdx && finaleProgress >= 0.9;
+                if (finaleEndTrack && playFinaleEnding && !finaleEndingAudioActive) {
+                    if (finaleStartTrack) {
+                        finaleStartTrack.pause();
+                        finaleStartTrack.currentTime = 0;
+                    }
+                    finaleEndTrack.currentTime = 0;
+                    finaleEndTrack.play().catch(() => { });
+                    finaleEndingAudioActive = true;
+                } else if (finaleEndTrack && !playFinaleEnding && finaleEndingAudioActive) {
+                    finaleEndTrack.pause();
+                    finaleEndTrack.currentTime = 0;
+                    finaleEndingAudioActive = false;
+                    if (aIdx === finaleIdx && finaleStartTrack) {
+                        finaleStartTrack.currentTime = 0;
+                        finaleStartTrack.play().catch(() => { });
+                    }
+                }
+
+                /* Cursor Glow Coordinates */
+                const glowX = 50 + sx * 30 + 20;
+                const glowY = 50 + sy * 30;
+                rootEl.style.setProperty('--mx', glowX.toFixed(2) + '%');
+                rootEl.style.setProperty('--my', glowY.toFixed(2) + '%');
+
+                /* Giant Outlined Word Parallax & Velocity Skew */
+                const skew = clamp(sm * -90, -14, 14);
+                bgWordEl.style.transform =
+                    `translate3d(${(-cur * 26).toFixed(4)}vw, -50%, 0) skewX(${skew.toFixed(3)}deg)`;
+
+                /* HUD Vertical Progress Rail */
+                const prog = clamp(cur / MAX, 0, 1);
+                railFillEl.style.transform = `scaleY(${prog.toFixed(5)})`;
+
+                /* Glass Info Card Visibility */
+                const rel = cur - aIdx;
+                const showCard = aIdx === N - 1
+                    ? (rel > -0.2 && rel < 0.8)
+                    : (Math.abs(rel) < 0.2);
+
+                if (showCard !== cardVisState) {
+                    cardVisState = showCard;
+                    infoCardEl.classList.toggle('vis', showCard);
+                }
+
+                /* Per-Layer Shutter & Finale Math */
+                const panX = (-sx * 14).toFixed(2);
+                const panY = (-sy * 8).toFixed(2);
+
+                for (let i = 0; i < N; i++) {
+                    const L = layers[i];
+                    const shouldVis = i === 0 || (cur > i - 1 && cur < i + 1.02);
+
+                    if (shouldVis !== L.vis) {
+                        L.vis = shouldVis;
+                        L.el.style.visibility = shouldVis ? 'visible' : 'hidden';
+                    }
+
+                    if (!shouldVis) continue;
+
+                    if (i < N - 1) {
+                        /* Chapters 1–5: 6-strip vertical blind shutter */
+                        const a = i === 0 ? 1 : clamp((cur - i + 1 - 0.3) / 0.7, 0, 1);
+                        const b = clamp(cur - i, 0, 1);
+
+                        L.bg.style.opacity = i === 0 ? '1' : a.toFixed(4);
+                        L.box.style.setProperty('--vig', i === 0 ? '1' : a.toFixed(4));
+
+                        for (let k = 0; k < K; k++) {
+                            const t = clamp((a - k * STAGGER) / STRIP_DUR, 0, 1);
+                            const inv = 1 - t;
+                            const e = 1 - inv * inv * inv * inv;
+                            const dir = (k & 1) ? -1 : 1;
+                            const y = (1 - e) * dir * 100;
+                            const negY = -y;
+                            const sc = 1.14 - 0.14 * e + b * 0.05;
+
+                            const st = L.strips[k];
+                            st.sl.style.transform = `translate3d(0, ${y.toFixed(4)}%, 0)`;
+                            st.in2.style.transform = `translate3d(0, ${negY.toFixed(4)}%, 0)`;
+                            st.img.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${sc.toFixed(4)})`;
+                        }
+
+                        const boxY = -b * 9;
+                        const boxSc = 1 + b * 0.07;
+                        L.box.style.transform = `translate3d(0, ${boxY.toFixed(4)}vh, 0) scale(${boxSc.toFixed(4)})`;
+                        L.box.style.filter = b < 0.01
+                            ? 'none'
+                            : `brightness(${(1 - b * 0.65).toFixed(4)}) blur(${(b * 6).toFixed(3)}px)`;
+                    } else {
+                        /* Chapter 6 Finale: Cinema Screen Slit + Scrubbed 4K Video */
+                        const a = clamp((cur - finaleIdx + 1 - 0.3) / 0.7, 0, 1);
+                        const inv = 1 - a;
+                        const e = 1 - inv * inv * inv * inv;
+                        const insetV = ((1 - e) * 50).toFixed(4);
+                        const p = clamp((cur - finaleIdx) / 0.9, 0, 1);
+
+                        L.bg.style.opacity = a.toFixed(4);
+                        L.box.style.clipPath = `inset(${insetV}% 0 ${insetV}% 0)`;
+                        L.box.style.transform = `scale(${(1 + 0.1 * p).toFixed(4)})`;
+
+                        if (finaleVideo && Number.isFinite(finaleVideo.duration) && finaleVideo.duration > 0.05) {
+                            const desired = p * (finaleVideo.duration - 0.05);
+                            if (Math.abs(finaleVideo.currentTime - desired) > 0.04) {
+                                try {
+                                    finaleVideo.currentTime = desired;
+                                } catch (_) { }
+                            }
+                        }
+                    }
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            requestAnimationFrame(tick);
+
+            /* Keep the loader visible until both the page images and full intro video are ready. */
+            function dismissLoader() {
+                if (loaderDismissed) return;
+                loaderDismissed = true;
+                document.body.classList.remove('loading');
+                updateLayout(false);
+                loaderEl.classList.add('out');
+                triggerCopyEntrance(activeIdx >= 0 ? activeIdx : 0);
+                setTimeout(() => {
+                    loaderEl.style.display = 'none';
+                }, 1100);
+            }
+
+            const decodeTasks = decodeImages.map((img) => {
+                if (typeof img.decode === 'function') {
+                    return img.decode().catch(() => { });
+                }
+                if (img.complete) return Promise.resolve();
+                return new Promise((res) => {
+                    img.addEventListener('load', res, { once: true });
+                    img.addEventListener('error', res, { once: true });
+                });
+            });
+
+            const loaderVideoFinished = new Promise((resolve) => {
+                if (loaderVideo.ended || loaderVideo.error) {
+                    resolve();
+                    return;
+                }
+                loaderVideo.addEventListener('ended', resolve, { once: true });
+                loaderVideo.addEventListener('error', resolve, { once: true });
+            });
+
+            Promise.all([...decodeTasks, loaderVideoFinished]).then(() => {
+                setTimeout(() => {
+                    dismissLoader();
+                }, 600);
+            });
+        })();
+    </script>
+</body>
+
+</html>
