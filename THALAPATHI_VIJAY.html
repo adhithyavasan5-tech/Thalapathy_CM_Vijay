@@ -1011,6 +1011,96 @@
                 scroll-behavior: auto !important;
             }
         }
+
+        .creator-footer {
+            position: relative;
+            width: 100%;
+            padding: 55px 20px 30px;
+            background: #080808;
+            border-top: 1px solid rgba(232, 184, 91, 0.3);
+            text-align: center;
+            color: #fff;
+            z-index: 31;
+        }
+
+        .footer-content h3 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .footer-content h3 span {
+            color: #e8b85b;
+        }
+
+        .creator-role {
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .creator-role span {
+            color: #e8b85b;
+            margin: 0 5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid rgba(232, 184, 91, 0.55);
+            border-radius: 4px;
+            color: #e8b85b;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .footer-btn:hover {
+            background: #e8b85b;
+            color: #080808;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(232, 184, 91, 0.2);
+        }
+
+        .footer-credit {
+            color: #666;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .creator-footer {
+                padding: 40px 15px 25px;
+            }
+
+            .creator-role {
+                font-size: 11px;
+                line-height: 2;
+            }
+
+            .footer-socials {
+                gap: 10px;
+            }
+
+            .footer-btn {
+                padding: 11px 17px;
+                font-size: 10px;
+            }
+        }
     </style>
 </head>
 
@@ -1081,6 +1171,39 @@
         <button class="loader-skip" id="loaderSkip" type="button">Skip Intro</button>
         <button class="loader-sound" id="loaderSound" type="button">Sound On · Play Intro</button>
     </div>
+
+    <footer class="creator-footer">
+        <div class="footer-content">
+            <h3>Created by <span>Adhithyavasan R</span></h3>
+
+            <p class="creator-role">
+                Full Stack Developer <span>|</span>
+                Data Analyst <span>|</span>
+                UI/UX Developer
+            </p>
+
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/hht__adhithya__18?gwpx=emR0and4ZXB3cWY0"
+                    target="_blank" rel="noopener noreferrer" class="footer-btn instagram">
+                    Instagram
+                </a>
+
+                <a href="https://www.linkedin.com/in/adhithyavasan-r"
+                    target="_blank" rel="noopener noreferrer" class="footer-btn linkedin">
+                    LinkedIn
+                </a>
+
+                <a href="https://profectional-portfolio-two.vercel.app/"
+                    target="_blank" rel="noopener noreferrer" class="footer-btn portfolio">
+                    Portfolio
+                </a>
+            </div>
+
+            <p class="footer-credit">
+                © 2026 Adhithyavasan R. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
 
     <script>
         (() => {
